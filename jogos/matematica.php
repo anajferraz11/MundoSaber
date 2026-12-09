@@ -63,7 +63,7 @@ function nomeDificuldade($dificuldade) {
 
 <body>
 
-    <main class="pagina-jogos">
+    <main class="pagina-jogos tema-matematica">
 
         <header class="cabecalho-jogos matematica">
 
@@ -75,6 +75,8 @@ function nomeDificuldade($dificuldade) {
                 Prepare-se para aprender, resolver desafios
                 e se divertir com os números!
             </p>
+
+            <div class="jogos-enfeites">🍕 🔢 🧮 🛒</div>
 
         </header>
 

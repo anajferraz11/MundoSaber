@@ -232,48 +232,63 @@ $nome = htmlspecialchars($aluno["nome"], ENT_QUOTES, 'UTF-8');
 
                     <a href="../jogos/matematica.php" class="jogo-card jogo-matematica">
 
-                        <span class="jogo-emoji">🍕</span>
+                        <div class="jogo-topo">
+                            <span class="jogo-emoji">🍕</span>
+                            <span class="jogo-elementos">🔢 🧮 🛒</span>
+                        </div>
 
-                        <h3>Matemática</h3>
+                        <div class="jogo-corpo">
+                            <h3>Matemática</h3>
 
-                        <p>
-                            Resolva desafios, descubra frações
-                            e divirta-se com os números!
-                        </p>
+                            <p>
+                                Resolva desafios, descubra frações
+                                e divirta-se com os números!
+                            </p>
 
-                        <span class="jogar-texto">Jogar agora →</span>
+                            <span class="jogar-texto">Jogar agora →</span>
+                        </div>
 
                     </a>
 
 
                     <a href="../jogos/portugues.php" class="jogo-card jogo-portugues">
 
-                        <span class="jogo-emoji">🍎</span>
+                        <div class="jogo-topo">
+                            <span class="jogo-emoji">📚</span>
+                            <span class="jogo-elementos">✏️ 📖 🔤</span>
+                        </div>
 
-                        <h3>Português</h3>
+                        <div class="jogo-corpo">
+                            <h3>Português</h3>
 
-                        <p>
-                            Explore palavras, frases,
-                            gramática e ortografia!
-                        </p>
+                            <p>
+                                Explore palavras, frases,
+                                gramática e ortografia!
+                            </p>
 
-                        <span class="jogar-texto">Jogar agora →</span>
+                            <span class="jogar-texto">Jogar agora →</span>
+                        </div>
 
                     </a>
 
 
                     <a href="../jogos/ingles.php" class="jogo-card jogo-ingles">
 
-                        <span class="jogo-emoji">🍉</span>
+                        <div class="jogo-topo">
+                            <span class="jogo-emoji">🌍</span>
+                            <span class="jogo-elementos">💬 📘 🗺️</span>
+                        </div>
 
-                        <h3>Inglês</h3>
+                        <div class="jogo-corpo">
+                            <h3>Inglês</h3>
 
-                        <p>
-                            Aprenda novas palavras
-                            e descubra o mundo do inglês!
-                        </p>
+                            <p>
+                                Aprenda novas palavras
+                                e descubra o mundo do inglês!
+                            </p>
 
-                        <span class="jogar-texto">Jogar agora →</span>
+                            <span class="jogar-texto">Jogar agora →</span>
+                        </div>
 
                     </a>
 

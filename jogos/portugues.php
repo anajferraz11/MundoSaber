@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 
@@ -34,6 +33,30 @@ function escapar($texto) {
         "UTF-8"
     );
 }
+
+// Define um emoji para cada jogo
+function iconeJogo($titulo) {
+    if (stripos($titulo, "feira") !== false || stripos($titulo, "palavra") !== false) {
+        return "📚";
+    }
+
+    if (stripos($titulo, "restaurante") !== false || stripos($titulo, "gram") !== false) {
+        return "✏️";
+    }
+
+    return "📖";
+}
+
+// Traduz a dificuldade
+function nomeDificuldade($dificuldade) {
+    $dificuldades = [
+        "facil" => "Fácil",
+        "medio" => "Médio",
+        "dificil" => "Difícil"
+    ];
+
+    return $dificuldades[$dificuldade] ?? ucfirst((string) $dificuldade);
+}
 ?>
 
 <!DOCTYPE html>
@@ -51,68 +74,98 @@ function escapar($texto) {
 
 <body>
 
-    <main class="pagina-jogos">
+    <main class="pagina-jogos tema-portugues">
 
-        <section class="pergunta-container">
+        <header class="cabecalho-jogos portugues">
 
-            <div class="pergunta-topo">
+            <div class="jogos-emoji">📚</div>
+
+            <h1>Aventuras de Português</h1>
+
+            <p>
+                Explore palavras, frases, leitura e gramática de forma divertida!
+            </p>
+
+            <div class="jogos-enfeites">📖 ✏️ 🔤 📝</div>
+
+        </header>
+
+        <section class="secao-lista-jogos">
+
+            <div class="titulo-secao-jogos">
                 <div>
-                    <h1>📚 Aventuras de Português</h1>
-
-                    <p>
-                        Explore palavras, descubra significados
-                        e aprenda brincando!
-                    </p>
+                    <h2>✍️ Escolha sua aventura</h2>
+                    <p>Selecione um jogo para começar a aprender.</p>
                 </div>
+
+                <span class="contador-jogos">
+                    <?php echo count($jogos); ?>
+                    <?php echo count($jogos) == 1 ? "jogo disponível" : "jogos disponíveis"; ?>
+                </span>
             </div>
 
-            <div class="grade-jogos">
+            <?php if (count($jogos) > 0): ?>
 
-                <?php if (count($jogos) > 0): ?>
+                <div class="grade-jogos">
 
                     <?php foreach ($jogos as $jogo): ?>
 
+                        <?php
+                        $titulo = escapar($jogo["titulo"]);
+                        $descricao = escapar($jogo["descricao"] ?? "");
+                        $dificuldade = nomeDificuldade($jogo["dificuldade"]);
+                        ?>
+
                         <article class="card-jogo">
 
-                            <h2>
-                                <?php echo escapar($jogo["titulo"]); ?>
-                            </h2>
+                            <div class="imagem-jogo">
+                                <?php echo iconeJogo($jogo["titulo"]); ?>
+                            </div>
 
-                            <p>
-                                <?php echo escapar($jogo["descricao"]); ?>
-                            </p>
+                            <div class="informacoes-jogo">
 
-                            <p>
-                                <strong>Dificuldade:</strong>
-                                <?php echo ucfirst(escapar($jogo["dificuldade"])); ?>
-                            </p>
+                                <span class="etiqueta-materia">
+                                    Português
+                                </span>
 
-                            <a
-                                href="jogar.php?id=<?php echo (int) $jogo["id"]; ?>"
-                                class="botao-jogar"
-                            >
-                                Jogar agora
-                            </a>
+                                <h3><?php echo $titulo; ?></h3>
+
+                                <p><?php echo $descricao; ?></p>
+
+                                <span class="dificuldade-jogo">
+                                    ⭐ Dificuldade: <?php echo escapar($dificuldade); ?>
+                                </span>
+
+                                <a
+                                    href="jogar.php?id=<?php echo (int) $jogo["id"]; ?>"
+                                    class="botao-jogar"
+                                >
+                                    Jogar agora 🎮
+                                </a>
+
+                            </div>
 
                         </article>
 
                     <?php endforeach; ?>
 
-                <?php else: ?>
+                </div>
 
-                    <p>Nenhum jogo de Português está disponível no momento.</p>
+            <?php else: ?>
 
-                <?php endif; ?>
+                <div class="nenhum-jogo">
+                    <span>📚</span>
+                    <h3>Nenhum jogo disponível por enquanto!</h3>
+                    <p>Em breve teremos novas aventuras de Português.</p>
+                </div>
 
-            </div>
-
-            <div class="pergunta-voltar">
-                <a href="../aluno/painel.php">
-                    Voltar ao painel
-                </a>
-            </div>
+            <?php endif; ?>
 
         </section>
+
+        <a href="../aluno/painel.php" class="botao-voltar">
+            ← Voltar ao painel
+        </a>
 
     </main>
 
