@@ -213,6 +213,40 @@ $alternativas = [
     "D" => $perguntaAtual["alternativa_d"]
 ];
 
+// Símbolos e informações visuais para deixar o quiz estilo Kahoot
+$simbolosAlternativas = [
+    "A" => "▲",
+    "B" => "◆",
+    "C" => "●",
+    "D" => "■"
+];
+
+$materiasInfo = [
+    "matematica" => [
+        "nome" => "Matemática",
+        "emoji" => "🔢",
+        "link" => "matematica.php"
+    ],
+    "portugues" => [
+        "nome" => "Português",
+        "emoji" => "📚",
+        "link" => "portugues.php"
+    ],
+    "ingles" => [
+        "nome" => "Inglês",
+        "emoji" => "🌍",
+        "link" => "ingles.php"
+    ]
+];
+
+$infoMateria = $materiasInfo[$jogo["materia"]] ?? [
+    "nome" => "Desafio",
+    "emoji" => "🎮",
+    "link" => "../aluno/painel.php"
+];
+
+$ehUltimaPergunta = ($numeroPergunta >= $totalPerguntas);
+
 ?>
 
 <!DOCTYPE html>
@@ -230,61 +264,100 @@ $alternativas = [
 
     <link rel="stylesheet" href="../css/jogos.css">
 
+    <script src="../js/jogos.js" defer></script>
+
 </head>
 
 <body>
 
-    <main class="pagina-jogos">
+    <main class="pagina-jogos pagina-quiz">
 
-        <section class="pergunta-container">
+        <section class="quiz-container">
 
-            <div class="pergunta-topo">
+            <header class="quiz-barra-topo">
 
-                <div>
+                <a
+                    href="<?php echo escapar($infoMateria["link"]); ?>"
+                    class="quiz-voltar"
+                >
+                    ← Voltar
+                </a>
+
+                <div class="quiz-jogo-info">
+                    <span class="quiz-materia-tag">
+                        <?php echo $infoMateria["emoji"] . " " . escapar($infoMateria["nome"]); ?>
+                    </span>
+
                     <h1><?php echo $tituloJogo; ?></h1>
-
-                    <?php if (!empty($descricaoJogo)): ?>
-                        <p><?php echo $descricaoJogo; ?></p>
-                    <?php endif; ?>
                 </div>
 
-                <span>
-                    Pergunta <?php echo $numeroPergunta; ?>
-                    de <?php echo $totalPerguntas; ?>
+                <span class="quiz-badge-numero">
+                    ⭐ Pergunta <?php echo $numeroPergunta; ?> de <?php echo $totalPerguntas; ?>
                 </span>
 
+            </header>
+
+            <div class="quiz-progresso-area">
+
+                <div class="pergunta-barra">
+                    <div
+                        class="pergunta-barra-progresso"
+                        style="width: <?php echo $porcentagem; ?>%;"
+                    ></div>
+                </div>
+
+                <div class="quiz-passos" aria-label="Progresso das perguntas">
+                    <?php for ($i = 1; $i <= $totalPerguntas; $i++): ?>
+                        <?php
+                        $classePasso = "quiz-passo";
+                        $textoPasso = (string) $i;
+
+                        if ($i < $numeroPergunta) {
+                            $classePasso .= " concluido";
+                            $textoPasso = "✓";
+                        } elseif ($i === $numeroPergunta) {
+                            $classePasso .= " atual";
+                        }
+                        ?>
+                        <span class="<?php echo $classePasso; ?>">
+                            <?php echo $textoPasso; ?>
+                        </span>
+                    <?php endfor; ?>
+                </div>
+
             </div>
 
-            <div class="pergunta-barra">
+            <div class="quiz-enunciado-card">
 
-                <div
-                    class="pergunta-barra-progresso"
-                    style="width: <?php echo $porcentagem; ?>%;"
-                ></div>
+                <span class="quiz-dica">
+                    🎯 Leia com atenção e escolha a cor certa!
+                </span>
+
+                <h2 class="pergunta-texto">
+                    <?php echo escapar($perguntaAtual["pergunta"]); ?>
+                </h2>
+
+                <?php if (!empty($descricaoJogo)): ?>
+                    <p class="quiz-descricao">
+                        <?php echo $descricaoJogo; ?>
+                    </p>
+                <?php endif; ?>
 
             </div>
-
-            <p class="pergunta-contador">
-                Você já respondeu
-                <?php echo $totalRespondidas; ?>
-                de
-                <?php echo $totalPerguntas; ?>
-                perguntas.
-            </p>
-
-            <h2 class="pergunta-texto">
-                <?php echo escapar($perguntaAtual["pergunta"]); ?>
-            </h2>
 
             <?php if (!empty($erro)): ?>
 
-                <div class="mensagem-erro">
-                    <?php echo escapar($erro); ?>
+                <div class="mensagem-erro" role="alert">
+                    ⚠️ <?php echo escapar($erro); ?>
                 </div>
 
             <?php endif; ?>
 
-            <form method="POST" action="jogar.php?id=<?php echo $jogoId; ?>">
+            <div class="mensagem-erro mensagem-erro-js" id="alerta-resposta" role="alert" hidden>
+                👆 Toque em uma das opções coloridas antes de confirmar!
+            </div>
+
+            <form method="POST" action="jogar.php?id=<?php echo $jogoId; ?>" id="form-quiz" novalidate>
 
                 <input
                     type="hidden"
@@ -296,7 +369,7 @@ $alternativas = [
 
                     <?php foreach ($alternativas as $letra => $texto): ?>
 
-                        <label class="alternativa">
+                        <label class="alternativa alternativa-<?php echo strtolower($letra); ?>">
 
                             <input
                                 type="radio"
@@ -305,13 +378,21 @@ $alternativas = [
                                 required
                             >
 
-                            <span class="letra-alternativa">
-                                <?php echo $letra; ?>
+                            <span class="alternativa-icone" aria-hidden="true">
+                                <span class="alternativa-simbolo">
+                                    <?php echo $simbolosAlternativas[$letra]; ?>
+                                </span>
+
+                                <span class="letra-alternativa">
+                                    <?php echo $letra; ?>
+                                </span>
                             </span>
 
                             <span class="texto-alternativa">
                                 <?php echo escapar($texto); ?>
                             </span>
+
+                            <span class="alternativa-check" aria-hidden="true">✓</span>
 
                         </label>
 
@@ -319,8 +400,8 @@ $alternativas = [
 
                 </div>
 
-                <button type="submit" class="botao-jogar">
-                    Confirmar resposta
+                <button type="submit" class="botao-confirmar-quiz" id="btn-confirmar">
+                    <?php echo $ehUltimaPergunta ? "Finalizar e ver resultado 🏆" : "Confirmar resposta 🚀"; ?>
                 </button>
 
             </form>
@@ -328,7 +409,7 @@ $alternativas = [
             <div class="pergunta-voltar">
 
                 <a href="../aluno/painel.php">
-                    Voltar ao painel
+                    🏠 Voltar ao início do painel
                 </a>
 
             </div>
