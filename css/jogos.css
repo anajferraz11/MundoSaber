@@ -1,0 +1,242 @@
+
+/* =====================================
+   MUNDO DO SABER - TELA DOS JOGOS
+===================================== */
+
+.pagina-jogos {
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #e8f2ff, #f4edff);
+}
+
+.pergunta-container {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 35px;
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 10px 35px rgba(46, 76, 130, 0.10);
+}
+
+/* TÍTULO */
+
+.pergunta-topo {
+    margin-bottom: 25px;
+}
+
+.pergunta-topo h1 {
+    color: #285da8;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.pergunta-topo p {
+    color: #75839b;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* PROGRESSO */
+
+.pergunta-barra {
+    width: 100%;
+    height: 14px;
+    margin: 20px 0;
+    background: #e7edfa;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.pergunta-barra-progresso {
+    height: 100%;
+    background: linear-gradient(90deg, #36c98f, #36a8ed);
+    border-radius: 20px;
+    transition: width 0.4s;
+}
+
+/* TEXTO DA PERGUNTA */
+
+.pergunta-texto {
+    padding: 25px;
+    margin: 25px 0;
+    background: #f1f6ff;
+    border-left: 6px solid #4386e8;
+    border-radius: 15px;
+    color: #263653;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.7;
+}
+
+/* ALTERNATIVAS */
+
+.alternativas {
+    display: grid;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.alternativa {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    background: #f8faff;
+    border: 2px solid #e1e9f6;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.alternativa:hover {
+    background: #edf4ff;
+    border-color: #4386e8;
+    transform: translateX(4px);
+}
+
+.alternativa input {
+    width: 20px;
+    height: 20px;
+    accent-color: #3478e5;
+    flex-shrink: 0;
+}
+
+.letra-alternativa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: #e1ecff;
+    color: #285da8;
+    font-weight: bold;
+    border-radius: 12px;
+}
+
+.texto-alternativa {
+    color: #35445e;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* ALTERNATIVA SELECIONADA */
+
+.alternativa:has(input:checked) {
+    background: #e9f1ff;
+    border-color: #3478e5;
+}
+
+.alternativa:has(input:checked) .letra-alternativa {
+    background: #3478e5;
+    color: white;
+}
+
+/* BOTÕES */
+
+.botao-jogar,
+.botao-avancar,
+.botao-finalizar {
+    display: inline-block;
+    padding: 14px 25px;
+    background: linear-gradient(135deg, #3478e5, #6554d9);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.botao-jogar:hover,
+.botao-avancar:hover,
+.botao-finalizar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px rgba(52, 120, 229, 0.25);
+}
+
+/* VOLTAR */
+
+.pergunta-voltar {
+    margin-top: 25px;
+}
+
+.pergunta-voltar a {
+    color: #3478e5;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* CARTÕES DOS JOGOS */
+
+.grade-jogos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.card-jogo {
+    display: flex;
+    flex-direction: column;
+    min-height: 250px;
+    padding: 25px;
+    background: linear-gradient(145deg, #ffffff, #f0f6ff);
+    border: 2px solid #e4edff;
+    border-radius: 20px;
+    box-shadow: 0 5px 18px rgba(42, 74, 125, 0.07);
+    transition: 0.25s;
+}
+
+.card-jogo:hover {
+    transform: translateY(-6px);
+    border-color: #8bb7ff;
+}
+
+.card-jogo h2 {
+    color: #285da8;
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+.card-jogo p {
+    color: #71809a;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.card-jogo .botao-jogar {
+    width: 100%;
+    text-align: center;
+    margin-top: auto;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+    .pagina-jogos {
+        padding: 18px 10px;
+    }
+
+    .pergunta-container {
+        padding: 22px 16px;
+    }
+
+    .pergunta-topo h1 {
+        font-size: 23px;
+    }
+
+    .pergunta-texto {
+        font-size: 18px;
+        padding: 18px;
+    }
+
+    .alternativa {
+        padding: 13px;
+    }
+
+    .grade-jogos {
+        grid-template-columns: 1fr;
+    }
+}

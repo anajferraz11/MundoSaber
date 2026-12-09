@@ -1,0 +1,413 @@
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f7f9ff;
+    color: #29334d;
+}
+
+
+/* CABEÇALHO */
+
+.cabecalho {
+    width: 100%;
+    min-height: 85px;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #ffffff;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo span {
+    font-size: 32px;
+}
+
+.logo h1 {
+    color: #3156a5;
+    font-size: 23px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #444d62;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #5279dc;
+}
+
+.botoes {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-entrar,
+.btn-cadastro {
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-entrar {
+    color: #3156a5;
+    border: 2px solid #3156a5;
+}
+
+.btn-cadastro {
+    background-color: #5279dc;
+    color: white;
+}
+
+.btn-entrar:hover,
+.btn-cadastro:hover {
+    transform: translateY(-3px);
+}
+
+
+/* INÍCIO */
+
+.inicio {
+    min-height: 520px;
+    padding: 70px 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    background: linear-gradient(120deg, #eaf1ff, #fff5db);
+}
+
+.inicio-texto {
+    max-width: 580px;
+}
+
+.etiqueta {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #5279dc;
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin-bottom: 22px;
+}
+
+.inicio-texto h2 {
+    font-size: 48px;
+    line-height: 1.2;
+    color: #293d70;
+    margin-bottom: 20px;
+}
+
+.inicio-texto h2 span {
+    color: #ef9d36;
+}
+
+.inicio-texto p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #626d82;
+    margin-bottom: 28px;
+}
+
+.inicio-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.btn-principal,
+.btn-secundario {
+    display: inline-block;
+    text-decoration: none;
+    padding: 15px 23px;
+    border-radius: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-principal {
+    background-color: #5279dc;
+    color: white;
+}
+
+.btn-secundario {
+    background-color: white;
+    color: #3156a5;
+    border: 2px solid #5279dc;
+}
+
+.btn-principal:hover,
+.btn-secundario:hover {
+    transform: translateY(-4px);
+}
+
+
+/* ILUSTRAÇÃO */
+
+.inicio-desenho {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+}
+
+.desenho-card {
+    background-color: white;
+    width: 330px;
+    padding: 35px;
+    text-align: center;
+    border-radius: 30px;
+    box-shadow: 0 12px 35px rgba(54, 82, 140, 0.12);
+    border-bottom: 7px solid #f2c75c;
+}
+
+.emoji-grande {
+    font-size: 100px;
+}
+
+.desenho-card h3 {
+    color: #3156a5;
+    margin: 15px 0;
+    font-size: 23px;
+}
+
+.desenho-card p {
+    color: #69748a;
+    line-height: 1.6;
+}
+
+.emojis {
+    font-size: 30px;
+    margin-top: 20px;
+}
+
+
+/* TÍTULOS DAS SEÇÕES */
+
+.titulo-secao {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.titulo-secao span {
+    color: #e59b37;
+    font-weight: bold;
+}
+
+.titulo-secao h2 {
+    color: #293d70;
+    font-size: 32px;
+    margin: 13px 0;
+}
+
+.titulo-secao p {
+    color: #737e91;
+    line-height: 1.6;
+}
+
+
+/* MATÉRIAS */
+
+.materias {
+    padding: 75px 8%;
+}
+
+.materias-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.materia {
+    padding: 30px;
+    border-radius: 22px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.materia:hover {
+    transform: translateY(-8px);
+}
+
+.matematica {
+    background-color: #fff0d4;
+}
+
+.portugues {
+    background-color: #e0f7e9;
+}
+
+.ingles {
+    background-color: #e2edff;
+}
+
+.materia-emoji {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.materia h3 {
+    font-size: 23px;
+    margin-bottom: 12px;
+    color: #293d70;
+}
+
+.materia p {
+    color: #626d82;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.materia-tag {
+    display: inline-block;
+    background-color: white;
+    padding: 9px 15px;
+    border-radius: 20px;
+    color: #43577f;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+
+/* SOBRE E BENEFÍCIOS */
+
+.sobre {
+    padding: 75px 8%;
+    background-color: #ffffff;
+}
+
+.beneficios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.beneficio {
+    text-align: center;
+    padding: 25px;
+    background-color: #f5f7ff;
+    border-radius: 20px;
+}
+
+.beneficio span {
+    font-size: 45px;
+}
+
+.beneficio h3 {
+    color: #3156a5;
+    margin: 15px 0;
+}
+
+.beneficio p {
+    color: #69748a;
+    line-height: 1.6;
+}
+
+
+/* RODAPÉ */
+
+footer {
+    background-color: #293d70;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer h2 {
+    margin-bottom: 10px;
+}
+
+footer p {
+    margin-bottom: 15px;
+}
+
+footer span {
+    font-size: 13px;
+    color: #d5def2;
+}
+
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 850px) {
+
+    .cabecalho {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .inicio {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .inicio-botoes {
+        justify-content: center;
+    }
+
+    .materias-container,
+    .beneficios {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .inicio-texto h2 {
+        font-size: 34px;
+    }
+
+    .botoes {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .logo h1 {
+        font-size: 20px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .desenho-card {
+        width: 100%;
+    }
+
+}
